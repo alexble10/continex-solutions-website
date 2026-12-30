@@ -50,6 +50,11 @@
       "about.point3": "Un interlocuteur unique, du premier appel à la livraison",
       "about.founder": "20 ans d'expérience dans le commerce industriel international.",
 
+      "person.eyebrow": "Votre interlocuteur",
+      "person.title": "Derrière chaque devis, quelqu'un qui suit votre pièce",
+      "person.body": "Envoyez une référence, une photo ou une fiche technique. Nous identifions le fournisseur, contrôlons la pièce et suivons l'expédition jusqu'à votre site.",
+      "person.whatsapp": "Écrire sur WhatsApp",
+
       "cat.eyebrow": "Ce que nous sourçons",
       "cat.title": "Catalogue de pièces industrielles",
       "cat.lead": "Des composants haute exigence, sourcés chez des fabricants américains et européens certifiés, pour l'oil & gas et l'agro-industrie.",
@@ -185,6 +190,11 @@
       "about.point2": "Negotiated pricing and transparent landed cost, no surprises",
       "about.point3": "One point of contact, from first call to delivery",
       "about.founder": "20 years of experience in international industrial trade.",
+
+      "person.eyebrow": "Your point of contact",
+      "person.title": "Behind every quote, someone who follows your part",
+      "person.body": "Send a part number, a photo or a data sheet. We identify the supplier, inspect the part and follow the shipment all the way to your site.",
+      "person.whatsapp": "Message us on WhatsApp",
 
       "cat.eyebrow": "What We Source",
       "cat.title": "Industrial Parts Catalog",
@@ -369,7 +379,7 @@
      ====================================================================== */
   function initReveal() {
     var targets = document.querySelectorAll(
-      ".section-head, .stat, .cat-row, .service-card, .process-step, .industry-card, .about-content, .about-media, .contact-form-col, .contact-side-col"
+      ".section-head, .stat, .cat-row, .service-card, .process-step, .industry-card, .about-content, .about-media, .person-content, .contact-form-col, .contact-side-col"
     );
     targets.forEach(function (el) { el.classList.add("reveal"); });
 
@@ -450,9 +460,9 @@
   }
 
   function initDirectWhatsappLink() {
-    var link = document.getElementById("directWhatsappLink");
-    if (!link) return;
-    link.href = "https://wa.me/" + CONFIG.whatsappNumber;
+    document.querySelectorAll("#directWhatsappLink, [data-wa-link]").forEach(function (link) {
+      link.href = "https://wa.me/" + CONFIG.whatsappNumber;
+    });
   }
 
   /* ======================================================================

@@ -619,6 +619,36 @@ h3 {
 /* ==========================================================================
    INDUSTRIES
    ========================================================================== */
+/* ---------- Team feature band ---------- */
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  background: var(--onyx);
+}
+.person-media { position: relative; min-height: 600px; }
+.person-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 15%;
+}
+.person-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(14,14,14,0) 68%, var(--onyx) 100%);
+}
+.person-content {
+  align-self: center;
+  max-width: 600px;
+  padding: var(--space-14) var(--gutter) var(--space-14) var(--space-8);
+}
+.person-content h2 { color: var(--white); margin-bottom: var(--space-5); text-wrap: balance; }
+.person-content p:not(.eyebrow) { color: rgba(255,255,255,0.72); max-width: 46ch; }
+.person-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+
 .industries { padding: var(--space-18) 0; background: var(--mist); }
 .industries-grid {
   display: grid;
@@ -787,9 +817,14 @@ h3 {
 
   .industries-grid { grid-template-columns: 1fr; }
 
-  .contact-grid { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .person-media { min-height: 0; aspect-ratio: 3/2; }
+  .person-media::after { background: linear-gradient(to bottom, rgba(14,14,14,0) 72%, var(--onyx) 100%); }
+  .person-content { max-width: 720px; padding: var(--space-6) var(--gutter) var(--space-14); }
+
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-side-col { flex-direction: row; }
-  .contact-media, .contact-info { flex: 1; }
+  .contact-media, .contact-info { flex: 1; min-width: 0; }
 
   .footer-top { grid-template-columns: 1fr 1fr; }
 }
@@ -812,6 +847,8 @@ h3 {
   .about-media img:first-child { aspect-ratio: 4/3; }
 
   .services-grid { grid-template-columns: 1fr; }
+  .person-media { aspect-ratio: 4/3; }
+  .person-actions { flex-direction: column; align-items: stretch; }
   .process-rail { grid-template-columns: 1fr; gap: var(--space-8); }
 
   .contact-side-col { flex-direction: column; }
@@ -826,3 +863,6 @@ h3 {
   .cat-gallery-media { padding: var(--space-4); }
   .cat-gallery-item figcaption { font-size: 0.7rem; padding: var(--space-2) var(--space-3); }
 }
+
+/* Long email address may wrap on very narrow screens */
+.contact-info a { overflow-wrap: anywhere; }
